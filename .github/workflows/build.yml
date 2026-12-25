@@ -1,0 +1,16 @@
+name: Build exe
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: Expand-Archive Lagoon-enteng.zip -DestinationPath src
+      - run: dotnet publish src/Lagoon-main/NotchApp.csproj -c Release --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o hasil
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lagoon-exe
+          path: hasil
